@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kunafa Story Koramangala — Authentic Middle Eastern Sweets</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--amber:#C8791A;--gold:#E8A830;--cream:#FDF5E6;--brown:#6B3D1E;--dark:#2C1A0E}
+  body{font-family:'Lato',sans-serif;background:var(--cream);color:var(--dark)}
+  /* Hero */
+  .hero{background:linear-gradient(135deg,#6B3D1E 0%,#C8791A 50%,#E8A830 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+  .hero-badge{background:rgba(255,255,255,0.2);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:0.5rem 1.5rem;border-radius:50px;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,7vw,5rem);color:#fff;line-height:1.1;margin-bottom:0.5rem;text-shadow:0 2px 20px rgba(0,0,0,0.3)}
+  .hero-subtitle{font-size:1.2rem;color:rgba(255,255,255,0.9);margin-bottom:1rem;font-style:italic}
+  .rating-pill{display:inline-flex;align-items:center;gap:0.5rem;background:#fff;color:var(--brown);padding:0.6rem 1.5rem;border-radius:50px;font-weight:700;font-size:1.1rem;margin-bottom:2rem;box-shadow:0 4px 20px rgba(0,0,0,0.2)}
+  .rating-pill span{color:var(--amber)}
+  .cta-btn{background:var(--cream);color:var(--brown);padding:1rem 2.5rem;border-radius:50px;font-size:1rem;font-weight:700;text-decoration:none;display:inline-block;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 4px 20px rgba(0,0,0,0.2);margin:0.5rem}
+  .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,0.3)}
+  .cta-btn.wa{background:#25D366;color:#fff}
+  /* Sections */
+  section{padding:4rem 1.5rem;max-width:900px;margin:0 auto}
+  .section-label{font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:0.75rem}
+  h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);color:var(--brown);margin-bottom:1.5rem}
+  .story-text{font-size:1.1rem;line-height:1.8;color:#555;margin-bottom:1rem}
+  /* Menu */
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;margin-top:1rem}
+  .menu-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.07);transition:transform 0.2s}
+  .menu-card:hover{transform:translateY(-4px)}
+  .menu-card-header{height:120px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+  .menu-card-header.k1{background:linear-gradient(135deg,#C8791A,#E8A830)}
+  .menu-card-header.k2{background:linear-gradient(135deg,#8B4513,#C8791A)}
+  .menu-card-header.k3{background:linear-gradient(135deg,#D4691E,#F0C040)}
+  .menu-card-header.k4{background:linear-gradient(135deg,#A0522D,#DEB887)}
+  .menu-card-header.k5{background:linear-gradient(135deg,#CD853F,#FFD700)}
+  .menu-card-header.k6{background:linear-gradient(135deg,#8B6914,#C8A028)}
+  .menu-card-body{padding:1.2rem}
+  .menu-card-body h3{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--brown);margin-bottom:0.4rem}
+  .menu-card-body p{font-size:0.9rem;color:#777;line-height:1.5;margin-bottom:0.5rem}
+  .price{font-weight:700;color:var(--amber);font-size:1rem}
+  /* Highlights */
+  .highlights{background:linear-gradient(135deg,var(--brown),var(--amber));padding:4rem 1.5rem;text-align:center}
+  .highlights h2{color:#fff;font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:2rem}
+  .highlights-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;max-width:800px;margin:0 auto}
+  .highlight-item{background:rgba(255,255,255,0.15);border-radius:12px;padding:1.5rem 1rem;color:#fff}
+  .highlight-item .icon{font-size:2.5rem;margin-bottom:0.75rem}
+  .highlight-item h3{font-size:1rem;font-weight:700;margin-bottom:0.3rem}
+  .highlight-item p{font-size:0.85rem;opacity:0.85}
+  /* Visit */
+  .visit-section{text-align:center;padding:4rem 1.5rem}
+  .visit-section .address{font-size:1rem;color:#666;margin-bottom:2rem;line-height:1.7}
+  /* Footer */
+  footer{background:var(--dark);color:rgba(255,255,255,0.5);text-align:center;padding:2rem;font-size:0.85rem}
+  footer a{color:var(--gold);text-decoration:none}
+  @media(max-width:600px){section{padding:3rem 1rem}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Koramangala, Bangalore</div>
+  <h1>Kunafa Story</h1>
+  <div class="hero-subtitle">Authentic Middle Eastern Sweets & Desserts</div>
+  <div class="rating-pill"><span>★</span> 4.7 &nbsp;|&nbsp; 1,700+ Reviews</div>
+  <a href="https://wa.me/918089350597" class="cta-btn wa">💬 Order on WhatsApp</a>
+  <a href="#menu" class="cta-btn">View Menu</a>
+</div>
+
+<section id="story">
+  <div class="section-label">Our Story</div>
+  <h2>Where Every Bite Tells a Story</h2>
+  <p class="story-text">Kunafa Story was born from a deep love of Middle Eastern flavors and the belief that the finest sweets deserve to be savored right here in Bangalore. We source premium ingredients — pure desi ghee, fine semolina, aged akkawi cheese — to craft kunafa that's crispy on the outside, gooey on the inside, and dripping with rose-scented syrup.</p>
+  <p class="story-text">From our kitchen in Koramangala, we've served over 1,700 happy customers who keep coming back for more. Every piece is made fresh, to order.</p>
+</section>
+
+<section id="menu">
+  <div class="section-label">Our Menu</div>
+  <h2>Signature Kunafa & Sweets</h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-card-header k1">🧀</div>
+      <div class="menu-card-body">
+        <h3>Classic Cheese Kunafa</h3>
+        <p>Crispy kataifi pastry, melted akkawi cheese, rose water syrup & pistachios</p>
+        <div class="price">₹229</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-header k2">🍫</div>
+      <div class="menu-card-body">
+        <h3>Nutella Kunafa</h3>
+        <p>Gooey Nutella filling wrapped in golden crispy pastry with crushed hazelnuts</p>
+        <div class="price">₹259</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-header k3">🥭</div>
+      <div class="menu-card-body">
+        <h3>Mango Cheese Kunafa</h3>
+        <p>Seasonal Alphonso mango with cream cheese in a classic kunafa shell</p>
+        <div class="price">₹279</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-header k4">🌹</div>
+      <div class="menu-card-body">
+        <h3>Rose & Pistachio Kunafa</h3>
+        <p>Delicate rosewater cream, ground pistachios, saffron-tinged golden crust</p>
+        <div class="price">₹269</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-header k5">🍮</div>
+      <div class="menu-card-body">
+        <h3>Kunafa Cheesecake Cup</h3>
+        <p>Deconstructed kunafa layered with Philadelphia cream cheese in a jar</p>
+        <div class="price">₹199</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-header k6">🎁</div>
+      <div class="menu-card-body">
+        <h3>Party Tray (10 pcs)</h3>
+        <p>Mixed kunafa selection — perfect for celebrations, gifting & office treats</p>
+        <div class="price">₹1,899</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="highlights">
+  <h2>Why Customers Love Us</h2>
+  <div class="highlights-grid">
+    <div class="highlight-item">
+      <div class="icon">🔥</div>
+      <h3>Made Fresh</h3>
+      <p>Every order prepared fresh — no reheated, day-old sweets</p>
+    </div>
+    <div class="highlight-item">
+      <div class="icon">🌿</div>
+      <h3>Pure Ingredients</h3>
+      <p>Desi ghee, imported semolina, no artificial flavors</p>
+    </div>
+    <div class="highlight-item">
+      <div class="icon">🎁</div>
+      <h3>Gift Boxes</h3>
+      <p>Beautiful packaging for Eid, Diwali, and corporate gifting</p>
+    </div>
+    <div class="highlight-item">
+      <div class="icon">🛵</div>
+      <h3>Home Delivery</h3>
+      <p>Quick delivery across Koramangala and nearby areas</p>
+    </div>
+  </div>
+</div>
+
+<div class="visit-section">
+  <div class="section-label">Find Us</div>
+  <h2>Visit Kunafa Story</h2>
+  <div class="address">
+    📍 Koramangala, Bangalore — 560034<br>
+    🕐 Open Daily: 12:00 PM – 11:00 PM<br>
+    📞 +91 80893 50597
+  </div>
+  <a href="https://wa.me/918089350597" class="cta-btn wa">💬 Order on WhatsApp</a>
+</div>
+
+<footer>
+  <p>© 2026 Kunafa Story Koramangala &nbsp;|&nbsp; Designed by <a href="#">Alokit</a></p>
+</footer>
+
+</body>
+</html>
